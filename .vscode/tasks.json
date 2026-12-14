@@ -1,0 +1,26 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compilar proyecto SIS-112",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++11",
+                "-Wall",
+                "${workspaceFolder}/main.cpp",
+                "${workspaceFolder}/registro.cpp",
+                "${workspaceFolder}/incidencias.cpp",
+                "-o",
+                "${workspaceFolder}/sistema.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }
+    ]
+}
