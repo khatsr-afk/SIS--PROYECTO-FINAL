@@ -67,14 +67,9 @@ void ejecutarMenu(vector<Maquina> &maquinas, vector<Producto> &productos, vector
                 ingresarProducto(productos, maquinas);
                 guardarProductos(productos);
                 break;
-            case 6:{
-                mostrarProductos(productos);
-                int codProd = leerEnteroPositivo("Ingrese el codigo del producto: ");
-                int cantidad = leerEnteroPositivo("Ingrese la cantidad a reponer: ");
-                reponerStock(productos, codProd, cantidad);
-                guardarProductos(productos);
+            case 6:
+                consultarReposicionStock(productos);
                 break;
-            }
             case 7:{
                 int codProd = leerEnteroPositivo("Ingrese el codigo del producto a eliminar: ");
                 eliminarProducto(productos, codProd);

@@ -53,6 +53,7 @@ void actualizarEstadoMaquina(vector<Maquina> &maquinas, int codigoMaquina, int n
 void ingresarProducto(vector<Producto> &productos, const vector<Maquina> &maquinas);
 void mostrarProductos(const vector<Producto> &productos);
 void reponerStock(vector<Producto> &productos, int codigoProducto, int cantidad);
+void consultarReposicionStock(vector<Producto> &productos);
 void eliminarProducto(vector<Producto> &productos, int codigoProducto);
 
 float calcularValorStockMaquina(const vector<Producto> &productos, int codigoMaquina);

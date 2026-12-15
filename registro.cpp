@@ -260,6 +260,32 @@ void reponerStock(vector<Producto> &productos, int codigoProducto, int cantidad)
     cout << "Stock actualizado: " << productos[posic].stock << endl;
 }
 
+void consultarReposicionStock(vector<Producto> &productos){
+    mostrarProductos(productos);
+
+    char resp = 'n';
+    cout << "\nDesea reponer stock de algun producto? (s/n): ";
+    if (!(cin >> resp)){
+        cout << "Entrada invalida." << endl;
+        limpiar();
+        return;
+    }
+    limpiar();
+
+    if (resp == 's' || resp == 'S'){
+        int codProd = leerEnteroPositivo("Ingrese el codigo del producto: ");
+        int cantidad = leerEnteroPositivo("Ingrese la cantidad a reponer: ");
+        reponerStock(productos, codProd, cantidad);
+        guardarProductos(productos);
+    }
+    else if (resp == 'n' || resp == 'N'){
+        cout << "No se realizo reposicion de stock." << endl;
+    }
+    else{
+        cout << "Respuesta no valida. Ingrese 's' o 'n'." << endl;
+    }
+}
+
 float calcularValorStockMaquina(const vector<Producto> &productos, int codMaquina){
     float total = 0.0f;
 
