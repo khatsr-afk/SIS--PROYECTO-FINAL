@@ -30,7 +30,7 @@ void cargarMaquinas(vector<Maquina> &maquinas){
 
 void guardarMaquinas(const vector<Maquina> &maquinas){
     ofstream archivo(ARCHIVO_MAQUINAS, ios::binary | ios::trunc);
-    for (size_t i = 0; i < maquinas.size(); i++){
+    for (int i = 0; i < maquinas.size(); i++){
         archivo.write(reinterpret_cast<const char *>(&maquinas[i]), sizeof(Maquina));
     }
     archivo.close();
