@@ -1,54 +1,25 @@
 #include <iostream>
 #include <vector>
+#include "estructuras.h"
 
 using namespace std;
 
-struct Maquina
+void guardarBinario(const vector<Maquina> &maquinas, const vector<Producto> &productos, const vector<Incidencia> &incidencias)
 {
-    int codigo;
-    char ubicacion[50];
-    int estado;
-    int nueva;
-};
-
-struct Producto
-{
-    int codigo;
-    int codigoMaquina;
-    char nombre[30];
-    float precio;
-    int stock;
-    int nuevo;
-};
-
-struct Incidencia
-{
-    int codigoIncidencia;
-    int codigoMaquina;
-    char descripcion[100];
-    int atendida;
-};
-
-// registro.cpp
-void ingresarMaquina(vector<Maquina> &maquinas);
-void mostrarMaquinas(vector<Maquina> &maquinas);
-void buscarMaquina(vector<Maquina> &maquinas);
-void actualizarEstadoMaquina(vector<Maquina> &maquinas);
-void ingresarProducto(vector<Producto> &productos, vector<Maquina> &maquinas);
-void mostrarProductos(vector<Producto> &productos);
-void reponerStock(vector<Producto> &productos);
-void mostrarValorStockMaquina(vector<Maquina> &maquinas, vector<Producto> &productos, int codMaquina);
-void eliminarProducto(vector<Producto> &productos);
-
-// incidencias.cpp
-void gestionarIncidencia(vector<Incidencia> &incidencias, vector<Maquina> &maquinas);
-void mostrarReporteIncidenciasPendientes(vector<Incidencia> &incidencias, vector<Maquina> &maquinas);
+    guardarMaquinas(maquinas);
+    guardarProductos(productos);
+    guardarIncidencia(incidencias);
+}
 
 int main()
 {
     vector<Maquina> maquinas;
     vector<Producto> productos;
     vector<Incidencia> incidencias;
+
+    cargarMaquinas(maquinas);
+    cargarProductos(productos);
+    cargarIncidencias(incidencias);
 
     int opcion = -1;
 
@@ -69,20 +40,21 @@ int main()
         cout << "0. Salir" << endl;
         cout << "Seleccione una opcion: ";
 
-        if (!(cin >> opcion))
+        if ((!(cin >> opcion)))
         {
-            cout << "Entrada invalida. Ingrese un numero." << endl;
+            cout << "Entrada invalida. Ingrese un numero" << endl;
             cin.clear();
-            cin.ignore(1000, '\n');
+            cin.ignore(10000, '\n');
             opcion = -1;
             continue;
         }
-        cin.ignore(1000, '\n');
+        cin.ignore(10000, '\n');
 
         switch (opcion)
         {
             case 1:
                 ingresarMaquina(maquinas);
+                guardarMaquinas(maquinas);
                 break;
             case 2:
                 mostrarMaquinas(maquinas);
@@ -92,38 +64,52 @@ int main()
                 break;
             case 4:
                 actualizarEstadoMaquina(maquinas);
+                guardarMaquinas(maquinas);
                 break;
             case 5:
                 ingresarProducto(productos, maquinas);
+                guardarProductos(productos);
                 break;
             case 6:
                 mostrarProductos(productos);
                 break;
             case 7:
                 reponerStock(productos);
+                guardarProductos(productos);
                 break;
             case 8:
             {
-                int codMaq;
+                int codMaq = 0;
                 cout << "Ingrese el codigo de la maquina: ";
-                cin >> codMaq;
+                if (!(cin >> codMaq))
+                {
+                    cout << "Entrada invalida. Ingrese un numero." << endl;
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    break;
+                }
+                cin.ignore(10000, '\n');
                 mostrarValorStockMaquina(maquinas, productos, codMaq);
                 break;
             }
             case 9:
                 eliminarProducto(productos);
+                guardarProductos(productos);
                 break;
             case 10:
                 gestionarIncidencia(incidencias, maquinas);
+                guardarMaquinas(maquinas);
+                guardarIncidencia(incidencias);
                 break;
             case 11:
-                mostrarReporteIncidenciasPendientes(incidencias, maquinas);
+                mostrarIncidenciasPendientes(incidencias, maquinas);
                 break;
             case 0:
-                cout << "Saliendo del programa..." << endl;
+                guardarBinario(maquinas, productos, incidencias);
+                cout << "Datos guardados. Saliendo del programa..." << endl;
                 break;
             default:
-                cout << "Opcion no valida." << endl;
+                cout << "Opcion no valida. Ingrese un numero entre 0 y 11" << endl;
                 break;
         }
     }
