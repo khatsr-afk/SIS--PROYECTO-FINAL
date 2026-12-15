@@ -1,13 +1,18 @@
 #pragma once
 
+#include <iostream>
 #include <vector>
+#include <cstring>
+
+using namespace std;
+
+const char ESTADOS_MAQUINA[2][20] = {"Operativa", "Fuera de servicio"};
 
 struct Maquina
 {
     int codigo;
     char ubicacion[50];
     int estado;
-    int nueva;
 };
 
 struct Producto
@@ -17,7 +22,6 @@ struct Producto
     char nombre[30];
     float precio;
     int stock;
-    int nuevo;
 };
 
 struct Incidencia
@@ -28,25 +32,42 @@ struct Incidencia
     int atendida;
 };
 
-//registro.cpp
-void ingresarMaquina(std::vector<Maquina> &maquinas);
-void mostrarMaquinas(const std::vector<Maquina> &maquinas);
-void buscarMaquina(const std::vector<Maquina> &maquinas);
-void actualizarEstadoMaquina(std::vector<Maquina> &maquinas);
-void ingresarProducto(std::vector<Producto> &productos, const std::vector<Maquina> &maquinas);
-void mostrarProductos(const std::vector<Producto> &productos);
-void reponerStock(std::vector<Producto> &productos);
-void mostrarValorStockMaquina(const std::vector<Maquina> &maquinas, const std::vector<Producto> &productos, int codMaquina);
-void eliminarProducto(std::vector<Producto> &productos);
+void cargarArchivos(vector<Maquina> &maquinas, vector<Producto> &productos, vector<Incidencia> &incidencias);
+void guardarArchivos(const vector<Maquina> &maquinas, const vector<Producto> &productos, const vector<Incidencia> &incidencias);
+void ejecutarMenu(vector<Maquina> &maquinas, vector<Producto> &productos, vector<Incidencia> &incidencias);
 
-void guardarMaquinas(const std::vector<Maquina> &maquinas);
-void cargarMaquinas(std::vector<Maquina> &maquinas);
-void guardarProductos(const std::vector<Producto> &productos);
-void cargarProductos(std::vector<Producto> &productos);
+//REGISTRO
+void cargarMaquinas(vector<Maquina> &maquinas);
+void guardarMaquinas(const vector<Maquina> &maquinas);
+void cargarProductos(vector<Producto> &productos);
+void guardarProductos(const vector<Producto> &productos);
 
-//incidencias.cpp
-void gestionarIncidencia(std::vector<Incidencia> &incidencias, std::vector<Maquina> &maquinas);
-void mostrarIncidenciasPendientes(const std::vector<Incidencia> &incidencias, const std::vector<Maquina> &maquinas);
+int leerEnteroPositivo(const char *mensaje);
+int leerEstadoMaquina();
 
-void guardarIncidencia(const std::vector<Incidencia> &incidencias);
-void cargarIncidencias(std::vector<Incidencia> &incidencias);
+void ingresarMaquina(vector<Maquina> &maquinas);
+void mostrarMaquinas(const vector<Maquina> &maquinas);
+void buscarMaquina(const vector<Maquina> &maquinas, int codigoMaquina);
+void actualizarEstadoMaquina(vector<Maquina> &maquinas, int codigoMaquina, int nuevoEstado);
+
+void ingresarProducto(vector<Producto> &productos, const vector<Maquina> &maquinas);
+void mostrarProductos(const vector<Producto> &productos);
+void reponerStock(vector<Producto> &productos, int codigoProducto, int cantidad);
+void eliminarProducto(vector<Producto> &productos, int codigoProducto);
+
+float calcularValorStockMaquina(const vector<Producto> &productos, int codigoMaquina);
+void mostrarValorStockMaquina(const vector<Maquina> &maquinas, const vector<Producto> &productos, int codigoMaquina);
+
+//INCIDENCIAS
+void cargarIncidencias(vector<Incidencia> &incidencias);
+void guardarIncidencia(const vector<Incidencia> &incidencias);
+
+int buscarPosicion(const vector<Incidencia> &incidencias, int codigo);
+int contarPendientes(const vector<Incidencia> &incidencias, int codigoMaquina);
+void cambiarEstadoMaquina(vector<Maquina> &maquinas, int codigoMaquina, int nuevoEstado);
+
+void registrarIncidencia(vector<Incidencia> &incidencias, vector<Maquina> &maquinas);
+void atenderIncidencia(vector<Incidencia> &incidencias, vector<Maquina> &maquinas);
+void mostrarIncidencias(const vector<Incidencia> &incidencias);
+void mostrarIncidenciasPendientes(const vector<Incidencia> &incidencias, const vector<Maquina> &maquinas);
+void gestionarIncidencia(vector<Incidencia> &incidencias, vector<Maquina> &maquinas);

@@ -53,7 +53,6 @@ int contarPendientes(const vector<Incidencia> &incidencias, int codigoMaquina){
         if (incidencias[i].codigoMaquina == codigoMaquina && incidencias[i].atendida == 0)
             pendientes++;
     }
-
     return pendientes;
 }
 
@@ -62,7 +61,7 @@ bool requiereMantenimiento(int pendientes){
 }
 
 bool existeMaquina(const vector<Maquina> &maquinas, int codigoMaquina){
-    for (size_t i=0; i<maquinas.size(); i++){
+    for (int i=0; i<maquinas.size(); i++){
         if (maquinas[i].codigo == codigoMaquina)
             return true;
     }
@@ -117,13 +116,10 @@ Incidencia ingresarIncidencia(const vector<Incidencia> &incidencias, const vecto
         if (cin.fail()){
             limpiar();
         }
-
         if (strlen(nueva.descripcion) > 0)
             break;
-
         cout<<"La descripcion no puede estar vacia" << endl;
     }
-
     return nueva;
 }
 
@@ -185,7 +181,6 @@ void mostrarIncidencias(const vector<Incidencia> &incidencias){
         cout<<"No hay incidencias registradas"<<endl;
         return;
     }
-
     cout<<"========== LISTA DE INCIDENCIAS =========="<<endl;
     for (int i = 0; i < incidencias.size(); i++){
         const char *estadoTexto = (incidencias[i].atendida == 1) ? "Atendida" : "Pendiente";

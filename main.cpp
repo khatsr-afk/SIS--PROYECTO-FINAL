@@ -4,44 +4,37 @@
 
 using namespace std;
 
-void guardarBinario(const vector<Maquina> &maquinas, const vector<Producto> &productos, const vector<Incidencia> &incidencias)
-{
+void cargarArchivos(vector<Maquina> &maquinas, vector<Producto> &productos, vector<Incidencia> &incidencias){
+    cargarMaquinas(maquinas);
+    cargarProductos(productos);
+    cargarIncidencias(incidencias);
+}
+
+void guardarArchivos(const vector<Maquina> &maquinas, const vector<Producto> &productos, const vector<Incidencia> &incidencias){
     guardarMaquinas(maquinas);
     guardarProductos(productos);
     guardarIncidencia(incidencias);
 }
 
-int main()
-{
-    vector<Maquina> maquinas;
-    vector<Producto> productos;
-    vector<Incidencia> incidencias;
-
-    cargarMaquinas(maquinas);
-    cargarProductos(productos);
-    cargarIncidencias(incidencias);
-
+void ejecutarMenu(vector<Maquina> &maquinas, vector<Producto> &productos, vector<Incidencia> &incidencias){
     int opcion = -1;
 
-    while (opcion != 0)
-    {
+    while (opcion != 0){
         cout << "\n========== MENU PRINCIPAL ==========" << endl;
-        cout << "1. Ingresar maquina" << endl;
-        cout << "2. Mostrar maquinas" << endl;
+        cout << "1. Registrar maquina" << endl;
+        cout << "2. Listar maquinas" << endl;
         cout << "3. Buscar maquina" << endl;
-        cout << "4. Actualizar estado de maquina (manual)" << endl;
-        cout << "5. Ingresar producto" << endl;
-        cout << "6. Mostrar productos" << endl;
-        cout << "7. Reponer stock" << endl;
-        cout << "8. Valor de stock por maquina" << endl;
-        cout << "9. Eliminar producto" << endl;
-        cout << "10. Gestionar incidencias" << endl;
-        cout << "11. Reporte de incidencias pendientes" << endl;
+        cout << "4. Modificar estado de maquina" << endl;
+        cout << "5. Registrar producto" << endl;
+        cout << "6. Listar productos y reponer stock" << endl;
+        cout << "7. Eliminar producto" << endl;
+        cout << "8. Registrar y atender incidencias" << endl;
+        cout << "9. Calcular valor de stock por maquina" << endl;
+        cout << "10. Reportar maquinas con incidencias pendientes" << endl;
         cout << "0. Salir" << endl;
         cout << "Seleccione una opcion: ";
 
-        if ((!(cin >> opcion)))
-        {
+        if (!(cin >> opcion)){
             cout << "Entrada invalida. Ingrese un numero" << endl;
             cin.clear();
             cin.ignore(10000, '\n');
@@ -50,8 +43,7 @@ int main()
         }
         cin.ignore(10000, '\n');
 
-        switch (opcion)
-        {
+        switch (opcion){
             case 1:
                 ingresarMaquina(maquinas);
                 guardarMaquinas(maquinas);
@@ -59,60 +51,67 @@ int main()
             case 2:
                 mostrarMaquinas(maquinas);
                 break;
-            case 3:
-                buscarMaquina(maquinas);
+            case 3:{
+                int cod = leerEnteroPositivo("Ingrese el codigo de la maquina que busca: ");
+                buscarMaquina(maquinas, cod);
                 break;
-            case 4:
-                actualizarEstadoMaquina(maquinas);
+            }
+            case 4:{
+                int cod = leerEnteroPositivo("Ingrese el codigo de la maquina: ");
+                int nuevoEstado = leerEstadoMaquina();
+                actualizarEstadoMaquina(maquinas, cod, nuevoEstado);
                 guardarMaquinas(maquinas);
                 break;
+            }
             case 5:
                 ingresarProducto(productos, maquinas);
                 guardarProductos(productos);
                 break;
-            case 6:
+            case 6:{
                 mostrarProductos(productos);
-                break;
-            case 7:
-                reponerStock(productos);
+                int codProd = leerEnteroPositivo("Ingrese el codigo del producto: ");
+                int cantidad = leerEnteroPositivo("Ingrese la cantidad a reponer: ");
+                reponerStock(productos, codProd, cantidad);
                 guardarProductos(productos);
-                break;
-            case 8:
-            {
-                int codMaq = 0;
-                cout << "Ingrese el codigo de la maquina: ";
-                if (!(cin >> codMaq))
-                {
-                    cout << "Entrada invalida. Ingrese un numero." << endl;
-                    cin.clear();
-                    cin.ignore(10000, '\n');
-                    break;
-                }
-                cin.ignore(10000, '\n');
-                mostrarValorStockMaquina(maquinas, productos, codMaq);
                 break;
             }
-            case 9:
-                eliminarProducto(productos);
+            case 7:{
+                int codProd = leerEnteroPositivo("Ingrese el codigo del producto a eliminar: ");
+                eliminarProducto(productos, codProd);
                 guardarProductos(productos);
                 break;
-            case 10:
+            }
+            case 8:
                 gestionarIncidencia(incidencias, maquinas);
                 guardarMaquinas(maquinas);
                 guardarIncidencia(incidencias);
                 break;
-            case 11:
+            case 9:{
+                int codMaq = leerEnteroPositivo("Ingrese el codigo de la maquina: ");
+                mostrarValorStockMaquina(maquinas, productos, codMaq);
+                break;
+            }
+            case 10:
                 mostrarIncidenciasPendientes(incidencias, maquinas);
                 break;
             case 0:
-                guardarBinario(maquinas, productos, incidencias);
-                cout << "Datos guardados. Saliendo del programa..." << endl;
+                cout << "Guardando datos y saliendo del programa..." << endl;
                 break;
             default:
-                cout << "Opcion no valida. Ingrese un numero entre 0 y 11" << endl;
+                cout << "Opcion no valida. Ingrese un numero entre 0 y 10" << endl;
                 break;
         }
     }
+}
+
+int main(){
+    vector<Maquina> maquinas;
+    vector<Producto> productos;
+    vector<Incidencia> incidencias;
+
+    cargarArchivos(maquinas, productos, incidencias);
+    ejecutarMenu(maquinas, productos, incidencias);
+    guardarArchivos(maquinas, productos, incidencias);
 
     return 0;
 }

@@ -7,11 +7,6 @@
 
 using namespace std;
 
-const char ESTADOS_MAQUINA[2][20] = {
-    "Operativa",
-    "Fuera de servicio"
-};
-
 const char ARCHIVO_MAQUINAS[] = "maquinas.dat";
 const char ARCHIVO_PRODUCTOS[] = "productos.dat";
 
@@ -75,6 +70,24 @@ int leerEnteroPositivo(const char *mensaje){
     }
 }
 
+int leerEstadoMaquina(){
+    int estado = 0;
+    while (true){
+        cout << "Ingrese el estado (1: Operativa, 2: Fuera de servicio): ";
+        if (!(cin >> estado)){
+            cout << "Entrada invalida. Ingrese 1 o 2" << endl;
+            limpiar();
+            continue;
+        }
+        limpiar();
+
+        if (estado == 1 || estado == 2)
+            return estado;
+
+        cout << "Estado incorrecto. Ingrese 1 o 2" << endl;
+    }
+}
+
 template <typename T>
 int buscarPosicion(const vector<T> &elementos, int cod){
     for (int i = 0; i<elementos.size(); i++){
@@ -101,14 +114,12 @@ int leerCodigo(const vector<T> &elementos, const char *mensaje){
     }
 }
 
-void ingresarMaquina(vector<Maquina> &maquinas)
-{
+void ingresarMaquina(vector<Maquina> &maquinas){
     Maquina m{};
-    m.codigo = leerCodigo(maquinas,"Ingrese el codigo de la maquina: ");
-    m.nueva = 1;
+    m.codigo = leerCodigo(maquinas, "Ingrese el codigo de la maquina: ");
 
     while (true){
-        cout<<"Ingrese la ubicacion: ";
+        cout << "Ingrese la ubicacion: ";
         cin.getline(m.ubicacion, 50);
         if (cin.fail()){
             limpiar();
@@ -118,23 +129,10 @@ void ingresarMaquina(vector<Maquina> &maquinas)
         cout << "La ubicacion no puede estar vacia" << endl;
     }
 
-    while (true){
-        cout<<"Ingrese el estado (1: Funcionando, 2: Mantenimiento): ";
-        if (!(cin>>m.estado)){
-            cout<<"Entrada invalida. Ingrese 1 o 2" << endl;
-            limpiar();
-            continue;
-        }
-        limpiar();
-
-        if (m.estado == 1 || m.estado == 2)
-            break;
-
-        cout<<"Estado incorrecto. Ingrese 1 o 2"<<endl;
-    }
+    m.estado = leerEstadoMaquina();
 
     maquinas.push_back(m);
-    cout<<"Maquina registrada correctamente" << endl;
+    cout << "Maquina registrada correctamente" << endl;
 }
 
 void mostrarMaquinas(const vector<Maquina> &maquinas){
@@ -151,62 +149,46 @@ void mostrarMaquinas(const vector<Maquina> &maquinas){
     }
 }
 
-void buscarMaquina(const vector<Maquina> &maquinas){
-    int cod = leerEnteroPositivo("Ingrese el codigo de la maquina que busca: ");
-    int posic = buscarPosicion(maquinas, cod);
+void buscarMaquina(const vector<Maquina> &maquinas, int codigoMaquina){
+    int posic = buscarPosicion(maquinas, codigoMaquina);
 
     if (posic == -1){
-        cout<<"Maquina no encontrada"<<endl;
+        cout << "Maquina no encontrada" << endl;
         return;
     }
 
-    int idxEstado=(maquinas[posic].estado== 1 || maquinas[posic].estado==2)? (maquinas[posic].estado - 1): 0;
-    cout<<"-----DATOS DE LA MAQUINA-----"<<endl;
-    cout<<"Codigo: "<<maquinas[posic].codigo<<endl;
-    cout<<"Ubicacion: "<<maquinas[posic].ubicacion<<endl;
-    cout<<"Estado: "<<ESTADOS_MAQUINA[idxEstado]<<endl;
+    int idxEstado = (maquinas[posic].estado == 1 || maquinas[posic].estado == 2) ? (maquinas[posic].estado - 1) : 0;
+    cout << "-----DATOS DE LA MAQUINA-----" << endl;
+    cout << "Codigo: " << maquinas[posic].codigo << endl;
+    cout << "Ubicacion: " << maquinas[posic].ubicacion << endl;
+    cout << "Estado: " << ESTADOS_MAQUINA[idxEstado] << endl;
 }
 
-void actualizarEstadoMaquina(vector<Maquina> &maquinas)
-{
-    int cod = leerEnteroPositivo("Ingrese el codigo de la maquina: ");
-    int posic = buscarPosicion(maquinas, cod);
+void actualizarEstadoMaquina(vector<Maquina> &maquinas, int codigoMaquina, int nuevoEstado){
+    int posic = buscarPosicion(maquinas, codigoMaquina);
 
-    if (posic== -1){
-        cout<<"Maquina no encontrada"<<endl;
+    if (posic == -1){
+        cout << "Maquina no encontrada" << endl;
         return;
     }
 
-    int nuevoEstado=0;
-    while (true){
-        cout << "Ingrese el nuevo estado (1: Funcionando, 2: Mantenimiento): ";
-        if (!(cin>>nuevoEstado)){
-            cout<<"Entrada invalida. Ingrese 1 o 2."<<endl;
-            limpiar();
-            continue;
-        }
-        limpiar();
-
-        if (nuevoEstado == 1 || nuevoEstado == 2)
-            break;
-
-        cout<<"Estado incorrecto. Ingrese 1 o 2"<<endl;
+    if (nuevoEstado != 1 && nuevoEstado != 2){
+        cout << "Estado no valido" << endl;
+        return;
     }
 
     maquinas[posic].estado = nuevoEstado;
-    cout<<"Estado actualizado"<<endl;
+    cout << "Estado actualizado" << endl;
 }
 
 void ingresarProducto(vector<Producto> &productos, const vector<Maquina> &maquinas){
     Producto p{};
-    p.nuevo = 1;
     p.codigo=leerCodigo(productos,"Ingrese el codigo del producto: ");
 
     while (true){
         p.codigoMaquina=leerEnteroPositivo("Ingrese el codigo de la maquina: ");
         if (existeCodigo(maquinas, p.codigoMaquina))
             break;
-
         cout<<"No existe esa maquina. Ingrese otro codigo."<<endl;
     }
 
@@ -218,7 +200,6 @@ void ingresarProducto(vector<Producto> &productos, const vector<Maquina> &maquin
         }
         if (strlen(p.nombre) > 0)
             break;
-
         cout<<"El nombre no puede estar vacio"<<endl;
     }
 
@@ -264,20 +245,19 @@ void mostrarProductos(const vector<Producto> &productos){
     cout<<defaultfloat;
 }
 
-void reponerStock(vector<Producto> &productos){
-    int cod=leerEnteroPositivo("Ingrese el codigo del producto: ");
-    int posic=buscarPosicion(productos, cod);
+void reponerStock(vector<Producto> &productos, int codigoProducto, int cantidad){
+    int posic = buscarPosicion(productos, codigoProducto);
 
-    if (posic== -1){
-        cout<<"Producto no encontrado"<<endl;
+    if (posic == -1){
+        cout << "Producto no encontrado" << endl;
         return;
     }
-
-    cout<<"Stock actual: "<< productos[posic].stock<<endl;
-    int cantidad=leerEnteroPositivo("Ingrese la cantidad a reponer: ");
-
+    if (cantidad <= 0){
+        cout << "La cantidad a reponer debe ser mayor a 0" << endl;
+        return;
+    }
     productos[posic].stock += cantidad;
-    cout<<"Stock actualizado: "<<productos[posic].stock<<endl;
+    cout << "Stock actualizado: " << productos[posic].stock << endl;
 }
 
 float calcularValorStockMaquina(const vector<Producto> &productos, int codMaquina){
@@ -299,19 +279,17 @@ void mostrarValorStockMaquina(const vector<Maquina> &maquinas,const vector<Produ
 
     float valor = calcularValorStockMaquina(productos, codMaquina);
 
-    cout<<"Valor total del stock de la maquina "<<codMaquina<<": Bs. "<<fixed<<setprecision(3)<<valor<<endl;
+    cout<<"Valor total del stock de la maquina "<<codMaquina<<": Bs. "<<fixed<<setprecision(2)<<valor<<endl;
     cout<<defaultfloat;
 }
 
-void eliminarProducto(vector<Producto> &productos){
-    int cod=leerEnteroPositivo("Ingrese el codigo del producto a eliminar: ");
-    int posic=buscarPosicion(productos, cod);
+void eliminarProducto(vector<Producto> &productos, int codigoProducto){
+    int posic = buscarPosicion(productos, codigoProducto);
 
     if (posic == -1){
-        cout<<"Producto no encontrado"<<endl;
+        cout << "Producto no encontrado" << endl;
         return;
     }
-
     productos.erase(productos.begin() + posic);
-    cout<<"Producto eliminado"<<endl;
+    cout << "Producto eliminado" << endl;
 }
