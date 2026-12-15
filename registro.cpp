@@ -264,7 +264,7 @@ void consultarReposicionStock(vector<Producto> &productos){
     mostrarProductos(productos);
 
     char resp = 'n';
-    cout << "\nDesea reponer stock de algun producto? (s/n): ";
+    cout << "\nDesea reponer stock de algun producto? (si/no): ";
     if (!(cin >> resp)){
         cout << "Entrada invalida." << endl;
         limpiar();
@@ -272,13 +272,13 @@ void consultarReposicionStock(vector<Producto> &productos){
     }
     limpiar();
 
-    if (resp == 's' || resp == 'S'){
+    if (resp == 'si' || resp == 'Si' || resp == 'SI'){
         int codProd = leerEnteroPositivo("Ingrese el codigo del producto: ");
         int cantidad = leerEnteroPositivo("Ingrese la cantidad a reponer: ");
         reponerStock(productos, codProd, cantidad);
         guardarProductos(productos);
     }
-    else if (resp == 'n' || resp == 'N'){
+    else if (resp == 'no' || resp == 'No' || resp == 'NO'){
         cout << "No se realizo reposicion de stock." << endl;
     }
     else{
